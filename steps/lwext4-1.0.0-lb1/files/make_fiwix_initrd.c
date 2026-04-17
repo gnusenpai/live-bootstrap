@@ -239,32 +239,64 @@ int main(int argc, char **argv)
 	printf("Starting %s at addr 0x%08x\n", input_name, next_file_address);
 
 	memset(zeros, 0, BLOCK_SIZE);
-	FILE *ext2file = fopen(input_name, "w");
-	int b;
-	for (b=0; b < initrd_size; b++)
-		fwrite(zeros, BLOCK_SIZE, 1, ext2file);
-	fclose(ext2file);
+	printf("DEBUG: memset(zeros, 0, BLOCK_SIZE) done\n");
+	printf("DEBUG: BLOCK_SIZE = %d\n", BLOCK_SIZE);
 
-	if (!open_filedev()) {
-		printf("open_filedev error\n");
+	FILE *ext2file = fopen(input_name, "w");
+	if (!ext2file) {
+		printf("DEBUG: ERROR - Failed to open %s for writing\n", input_name);
 		return EXIT_FAILURE;
 	}
+	printf("DEBUG: fopen(%s) succeeded, FILE* = %p\n", input_name, (void*)ext2file);
+
+	int b;
+	printf("DEBUG: Starting loop to write %d zero blocks (initrd_size=%d)\n", initrd_size, initrd_size);
+	for (b=0; b < initrd_size; b++) {
+		if (b % 100 == 0) {
+			printf("DEBUG: Writing block %d / %d\n", b, initrd_size);
+		}
+		if (fwrite(zeros, BLOCK_SIZE, 1, ext2file) != 1) {
+			printf("DEBUG: ERROR - Failed to write zero block %d to %s\n", b, input_name);
+			fclose(ext2file);
+			return EXIT_FAILURE;
+		}
+	}
+	printf("DEBUG: Loop completed - wrote all %d blocks\n", initrd_size);
+
+	if (fclose(ext2file) != 0) {
+		printf("DEBUG: ERROR - Failed to close %s\n", input_name);
+		return EXIT_FAILURE;
+	}
+	printf("DEBUG: fclose(%s) succeeded\n", input_name);
+
+	if (!open_filedev()) {
+		printf("DEBUG: ERROR - open_filedev failed\n");
+		return EXIT_FAILURE;
+	}
+	printf("DEBUG: open_filedev() succeeded\n");
 
 	/* ext4_dmask_set(DEBUG_ALL); */
 
+	printf("DEBUG: About to call ext4_mkfs()...\n");
 	err = ext4_mkfs(&fs, bd, &info, F_SET_EXT2_V0);
+	printf("DEBUG: ext4_mkfs() returned err=%d\n", err);
 	if (err != EOK) {
-		printf("ext4_mkfs error: %d\n", err);
+		printf("DEBUG: ext4_mkfs error: %d\n", err);
 		return EXIT_FAILURE;
 	}
+	printf("DEBUG: ext4_mkfs() succeeded\n");
 
 	memset(&info, 0, sizeof(struct ext4_mkfs_info));
+	printf("DEBUG: About to call ext4_mkfs_read_info()...\n");
 	err = ext4_mkfs_read_info(bd, &info);
+	printf("DEBUG: ext4_mkfs_read_info() returned err=%d\n", err);
 	if (err != EOK) {
-		printf("ext4_mkfs_read_info error: %d\n", err);
+		printf("DEBUG: ext4_mkfs_read_info error: %d\n", err);
 		return EXIT_FAILURE;
 	}
+	printf("DEBUG: ext4_mkfs_read_info() succeeded\n");
 
+	printf("DEBUG: About to print filesystem parameters...\n");
 	printf("Created filesystem with parameters:\n");
 	printf("Size: %"PRIu64"\n", info.len);
 	printf("Block size: %"PRIu32"\n", info.block_size);
