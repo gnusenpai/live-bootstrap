@@ -1,0 +1,37 @@
+From 0ffc66820f7245a6af86354ed2f9dcfba93bb622 Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 06:53:26 -0400
+Subject: [PATCH] kernel: remove DRM
+
+---
+ drivers/gpu/Makefile  | 2 +-
+ drivers/video/Kconfig | 2 --
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git drivers/gpu/Makefile drivers/gpu/Makefile
+index e9ed439a..21a0bd5e 100644
+--- linux-4.14.336/drivers/gpu/Makefile
++++ linux-4.14.336/drivers/gpu/Makefile
+@@ -2,5 +2,5 @@
+ # taken to initialize them in the correct order. Link order is the only way
+ # to ensure this currently.
+ obj-$(CONFIG_TEGRA_HOST1X)	+= host1x/
+-obj-y			+= drm/ vga/
++obj-y			+= vga/
+ obj-$(CONFIG_IMX_IPUV3_CORE)	+= ipu-v3/
+diff --git drivers/video/Kconfig drivers/video/Kconfig
+index 3c20af99..ee5ab597 100644
+--- linux-4.14.336/drivers/video/Kconfig
++++ linux-4.14.336/drivers/video/Kconfig
+@@ -18,8 +18,6 @@ source "drivers/gpu/vga/Kconfig"
+ source "drivers/gpu/host1x/Kconfig"
+ source "drivers/gpu/ipu-v3/Kconfig"
+ 
+-source "drivers/gpu/drm/Kconfig"
+-
+ menu "Frame buffer Devices"
+ source "drivers/video/fbdev/Kconfig"
+ endmenu
+-- 
+2.52.0
+
