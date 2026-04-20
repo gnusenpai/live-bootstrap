@@ -1,0 +1,25 @@
+From be3e047769787235f55e90b4a17a36a8985cf428 Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 06:58:22 -0400
+Subject: [PATCH] kernel: remove Documentation
+
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git Makefile Makefile
+index 3e5a7d98..cdcf406d 100644
+--- linux-4.14.336/Makefile
++++ linux-4.14.336/Makefile
+@@ -1360,7 +1360,7 @@ MRPROPER_FILES += .config .config.old .version .old_version \
+ #
+ clean: rm-dirs  := $(CLEAN_DIRS)
+ clean: rm-files := $(CLEAN_FILES)
+-clean-dirs      := $(addprefix _clean_, . $(vmlinux-alldirs) Documentation samples)
++clean-dirs      := $(addprefix _clean_, . $(vmlinux-alldirs) samples)
+ 
+ PHONY += $(clean-dirs) clean archclean vmlinuxclean
+ $(clean-dirs):
+-- 
+2.52.0
+
