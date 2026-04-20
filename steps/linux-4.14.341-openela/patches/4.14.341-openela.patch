@@ -6730,19 +6730,6 @@ index 967d94844b30..58765a62fc15 100644
  		if (t->speed_hz)
  			speed = min(t->speed_hz, spi->max_speed_hz);
  	}
-diff --git drivers/staging/iio/impedance-analyzer/ad5933.c drivers/staging/iio/impedance-analyzer/ad5933.c
-index 6d31001d1825..344053df0383 100644
---- linux-4.14.336/drivers/staging/iio/impedance-analyzer/ad5933.c
-+++ linux-4.14.336/drivers/staging/iio/impedance-analyzer/ad5933.c
-@@ -658,7 +658,7 @@ static void ad5933_work(struct work_struct *work)
- 		struct ad5933_state, work.work);
- 	struct iio_dev *indio_dev = i2c_get_clientdata(st->client);
- 	__be16 buf[2];
--	int val[2];
-+	u16 val[2];
- 	unsigned char status;
- 	int ret;
- 
 diff --git drivers/target/target_core_device.c drivers/target/target_core_device.c
 index 907b06056f02..ccefa4eb9f1f 100644
 --- linux-4.14.336/drivers/target/target_core_device.c

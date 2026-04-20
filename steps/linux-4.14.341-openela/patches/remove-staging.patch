@@ -1,0 +1,50 @@
+From 858f18fcf47882d2f9f637d24fdc6d896a5c3afd Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 07:24:52 -0400
+Subject: [PATCH] kernel: remove staging
+
+---
+ drivers/Kconfig     | 2 --
+ drivers/Makefile    | 1 -
+ drivers/vme/Kconfig | 2 --
+ 3 files changed, 5 deletions(-)
+
+diff --git drivers/Kconfig drivers/Kconfig
+index 3bdce076..7de4d17b 100644
+--- linux-4.14.336/drivers/Kconfig
++++ linux-4.14.336/drivers/Kconfig
+@@ -133,8 +133,6 @@ source "drivers/hv/Kconfig"
+ 
+ source "drivers/xen/Kconfig"
+ 
+-source "drivers/staging/Kconfig"
+-
+ source "drivers/platform/Kconfig"
+ 
+ source "drivers/clk/Kconfig"
+diff --git drivers/Makefile drivers/Makefile
+index 5f5ccdba..d5bd1d2e 100644
+--- linux-4.14.336/drivers/Makefile
++++ linux-4.14.336/drivers/Makefile
+@@ -149,7 +149,6 @@ obj-$(CONFIG_BCMA)		+= bcma/
+ obj-$(CONFIG_VHOST_RING)	+= vhost/
+ obj-$(CONFIG_VHOST)		+= vhost/
+ obj-$(CONFIG_VLYNQ)		+= vlynq/
+-obj-$(CONFIG_STAGING)		+= staging/
+ obj-y				+= platform/
+ 
+ obj-$(CONFIG_MAILBOX)		+= mailbox/
+diff --git drivers/vme/Kconfig drivers/vme/Kconfig
+index a6a6f955..ec54c522 100644
+--- linux-4.14.336/drivers/vme/Kconfig
++++ linux-4.14.336/drivers/vme/Kconfig
+@@ -14,6 +14,4 @@ source "drivers/vme/bridges/Kconfig"
+ 
+ source "drivers/vme/boards/Kconfig"
+ 
+-source "drivers/staging/vme/devices/Kconfig"
+-
+ endif # VME
+-- 
+2.52.0
+
