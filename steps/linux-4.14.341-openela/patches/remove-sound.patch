@@ -1,0 +1,39 @@
+From 1883fd9deecddda40e2519889de1af9dfd086479 Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 07:16:25 -0400
+Subject: [PATCH] kernel: remove sound
+
+---
+ Makefile        | 2 +-
+ drivers/Kconfig | 2 --
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git Makefile Makefile
+index cdcf406d..d9fad9f6 100644
+--- linux-4.14.336/Makefile
++++ linux-4.14.336/Makefile
+@@ -579,7 +579,7 @@ scripts: scripts_basic include/config/auto.conf include/config/tristate.conf \
+ 
+ # Objects we will link into vmlinux / subdirs we need to visit
+ init-y		:= init/
+-drivers-y	:= drivers/ sound/ firmware/
++drivers-y	:= drivers/ firmware/
+ net-y		:= net/
+ libs-y		:= lib/
+ core-y		:= usr/
+diff --git drivers/Kconfig drivers/Kconfig
+index 1d7af3c2..3bdce076 100644
+--- linux-4.14.336/drivers/Kconfig
++++ linux-4.14.336/drivers/Kconfig
+@@ -91,8 +91,6 @@ source "drivers/media/Kconfig"
+ 
+ source "drivers/video/Kconfig"
+ 
+-source "sound/Kconfig"
+-
+ source "drivers/hid/Kconfig"
+ 
+ source "drivers/usb/Kconfig"
+-- 
+2.52.0
+
