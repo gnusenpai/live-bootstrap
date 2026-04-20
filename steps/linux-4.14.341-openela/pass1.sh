@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 dirname=linux-4.14.336
-extract="--exclude linux-4.14.336/drivers/gpu/drm --exclude linux-4.14.336/Documentation --exclude linux-4.14.336/sound --exclude linux-4.14.336/drivers/staging --exclude linux-4.14.336/drivers/net/wireless --exclude linux-4.14.336/drivers/media --exclude linux-4.14.336/drivers/infiniband"
+extract="--exclude linux-4.14.336/drivers/gpu/drm --exclude linux-4.14.336/Documentation --exclude linux-4.14.336/sound --exclude linux-4.14.336/drivers/staging --exclude linux-4.14.336/drivers/net/wireless --exclude linux-4.14.336/drivers/media --exclude linux-4.14.336/drivers/infiniband --exclude linux-4.14.336/arch/alpha --exclude linux-4.14.336/arch/arc --exclude linux-4.14.336/arch/arm --exclude linux-4.14.336/arch/arm64 --exclude linux-4.14.336/arch/blackfin --exclude linux-4.14.336/arch/c6x --exclude linux-4.14.336/arch/cris --exclude linux-4.14.336/arch/frv --exclude linux-4.14.336/arch/h8300 --exclude linux-4.14.336/arch/hexagon --exclude linux-4.14.336/arch/ia64 --exclude linux-4.14.336/arch/m32r --exclude linux-4.14.336/arch/m68k --exclude linux-4.14.336/arch/metag --exclude linux-4.14.336/arch/microblaze --exclude linux-4.14.336/arch/mips --exclude linux-4.14.336/arch/mn10300 --exclude linux-4.14.336/arch/nios2 --exclude linux-4.14.336/arch/openrisc --exclude linux-4.14.336/arch/parisc --exclude linux-4.14.336/arch/powerpc --exclude linux-4.14.336/arch/riscv --exclude linux-4.14.336/arch/s390 --exclude linux-4.14.336/arch/score --exclude linux-4.14.336/arch/sh --exclude linux-4.14.336/arch/sparc --exclude linux-4.14.336/arch/tile --exclude linux-4.14.336/arch/unicore32 --exclude linux-4.14.336/arch/xtensa"
 
 src_unpack() {
     mkdir "linux-4.14.336"
