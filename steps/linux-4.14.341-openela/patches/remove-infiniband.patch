@@ -1,0 +1,38 @@
+From 7e78d60a6ad7bed4db8476d85ad452c0b72c9372 Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 07:41:52 -0400
+Subject: [PATCH] kernel: remove infiniband
+
+---
+ drivers/Kconfig  | 2 --
+ drivers/Makefile | 1 -
+ 2 files changed, 3 deletions(-)
+
+diff --git drivers/Kconfig drivers/Kconfig
+index da61c4e7..7432b29e 100644
+--- linux-4.14.336/drivers/Kconfig
++++ linux-4.14.336/drivers/Kconfig
+@@ -103,8 +103,6 @@ source "drivers/leds/Kconfig"
+ 
+ source "drivers/accessibility/Kconfig"
+ 
+-source "drivers/infiniband/Kconfig"
+-
+ source "drivers/edac/Kconfig"
+ 
+ source "drivers/rtc/Kconfig"
+diff --git drivers/Makefile drivers/Makefile
+index 5c67f0b5..655bd03a 100644
+--- linux-4.14.336/drivers/Makefile
++++ linux-4.14.336/drivers/Makefile
+@@ -132,7 +132,6 @@ obj-$(CONFIG_CPU_IDLE)		+= cpuidle/
+ obj-y				+= mmc/
+ obj-$(CONFIG_MEMSTICK)		+= memstick/
+ obj-$(CONFIG_NEW_LEDS)		+= leds/
+-obj-$(CONFIG_INFINIBAND)	+= infiniband/
+ obj-$(CONFIG_SGI_SN)		+= sn/
+ obj-y				+= firmware/
+ obj-$(CONFIG_CRYPTO)		+= crypto/
+-- 
+2.52.0
+
