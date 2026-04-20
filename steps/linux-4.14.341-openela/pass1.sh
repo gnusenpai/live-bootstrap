@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 dirname=linux-4.14.336
-extract="--exclude linux-4.14.336/drivers/gpu/drm --exclude linux-4.14.336/Documentation --exclude linux-4.14.336/sound --exclude linux-4.14.336/drivers/staging --exclude linux-4.14.336/drivers/net/wireless"
+extract="--exclude linux-4.14.336/drivers/gpu/drm --exclude linux-4.14.336/Documentation --exclude linux-4.14.336/sound --exclude linux-4.14.336/drivers/staging --exclude linux-4.14.336/drivers/net/wireless --exclude linux-4.14.336/drivers/media"
 
 src_unpack() {
     mkdir "linux-4.14.336"

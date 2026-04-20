@@ -1,0 +1,39 @@
+From d8e89bb22e2eb4cf43c8322f7f71cf2e340ef6bc Mon Sep 17 00:00:00 2001
+From: gnusenpai <pspslimboy98@gmail.com>
+Date: Mon, 20 Apr 2026 07:35:37 -0400
+Subject: [PATCH] kernel: remove media
+
+---
+ drivers/Kconfig  | 2 --
+ drivers/Makefile | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git drivers/Kconfig drivers/Kconfig
+index 7de4d17b..da61c4e7 100644
+--- linux-4.14.336/drivers/Kconfig
++++ linux-4.14.336/drivers/Kconfig
+@@ -87,8 +87,6 @@ source "drivers/mfd/Kconfig"
+ 
+ source "drivers/regulator/Kconfig"
+ 
+-source "drivers/media/Kconfig"
+-
+ source "drivers/video/Kconfig"
+ 
+ source "drivers/hid/Kconfig"
+diff --git drivers/Makefile drivers/Makefile
+index d5bd1d2e..5c67f0b5 100644
+--- linux-4.14.336/drivers/Makefile
++++ linux-4.14.336/drivers/Makefile
+@@ -113,7 +113,7 @@ obj-$(CONFIG_SERIO)		+= input/serio/
+ obj-$(CONFIG_GAMEPORT)		+= input/gameport/
+ obj-$(CONFIG_INPUT)		+= input/
+ obj-$(CONFIG_RTC_LIB)		+= rtc/
+-obj-y				+= i2c/ media/
++obj-y				+= i2c/
+ obj-$(CONFIG_PPS)		+= pps/
+ obj-y				+= ptp/
+ obj-$(CONFIG_W1)		+= w1/
+-- 
+2.52.0
+
