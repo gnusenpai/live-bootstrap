@@ -7,8 +7,8 @@
 set -ex
 
 # Build the ext2 image
-# 1392640 = 1360 MB
-make_fiwix_initrd -s 1381376 /boot/fiwix.ext2
+# 835584 = 816 MB
+make_fiwix_initrd -s 835584 /boot/fiwix.ext2
 
 # Boot Fiwix
 # 199680 = 195 MB
