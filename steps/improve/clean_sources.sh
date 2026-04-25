@@ -12,6 +12,8 @@ get_source_filename() {
     echo "${fname:-$(basename "${url}")}"
 }
 
+printf -- '===================== clean_sources =====================\n'
+
 # List all packages from linux kernel onwards
 # Ideally, we would use arrays here, but they are not supported by
 # the bash version we have at this point.
@@ -35,6 +37,7 @@ for source in "${DISTFILES}/"*; do
     done
 
     # Delete this source
+    printf '  deleting source: %s\n' "${source}"
     rm "${source}"
 done
 
