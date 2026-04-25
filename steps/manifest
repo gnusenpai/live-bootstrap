@@ -115,6 +115,8 @@ build: gcc-4.0.4
 build: findutils-4.2.33
 build: musl-1.2.5
 build: linux-headers-4.14.341-openela
+improve: clean_sources2
+improve: clean_artifacts
 build: gcc-4.0.4
 build: util-linux-2.19.1
 build: e2fsprogs-1.45.7
