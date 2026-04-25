@@ -51,6 +51,7 @@ build: sed-4.0.9
 build: bzip2-1.0.8
 build: coreutils-5.0
 build: oyacc-6.6
+build: disk-space-1.0
 build: bash-2.05b
 improve: setup_repo
 improve: update_env

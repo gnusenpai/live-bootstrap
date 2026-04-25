@@ -47,7 +47,9 @@ extract='
 src_unpack() {
     mkdir "linux-4.14.336"
     default || true # Predictable link errors - not a problem
+    disk-space
     rm "${DISTFILES}/linux-4.14.336.tar.xz"
+    disk-space
 }
 
 generate_autoconf_h() {
@@ -64,6 +66,7 @@ generate_autoconf_h() {
 src_prepare() {
     default
 
+    disk-space
     mv config .config
     mkdir -p include/config
     cp .config include/config/auto.conf
@@ -72,28 +75,36 @@ src_prepare() {
 
     # Remove shipped files
     find . -name "*_shipped*" -delete
+    disk-space
 }
 
 src_compile() {
+    disk-space
     cp .config include/config/auto.conf
     rm include/generated/autoconf.h
     generate_autoconf_h
+    disk-space
 
     # Allow use of patched initramfs_list.sh (which is required anyway)
     make "${MAKEJOBS}" ARCH=i386 prepare
+    disk-space
 
     # Build just the vmlinux, because a full build will not fit our ramdisk
     PATH="${PWD}/usr:${PATH}" make "${MAKEJOBS}" ARCH=i386 vmlinux
+    disk-space
 
     # Clear up more space
     find . -name '*.o' -not -path './drivers/firmware/efi/libstub/*' -delete
+    disk-space
 
     # Now that we have space, build bzImage, taking care not to rebuild what we've just deleted
     PATH="${PWD}/usr:${PATH}" make "${MAKEJOBS}" ARCH=i386 -o vmlinux bzImage
+    disk-space
 
     # Clear up one more time
     find . -name '*.o' -delete
     rm vmlinux
+    disk-space
 }
 
 src_install() {

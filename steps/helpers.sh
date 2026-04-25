@@ -206,10 +206,12 @@ build() {
         # shellcheck source=/dev/null
         . "${build_script}"
     fi
+    disk-space
 
     echo "${pkg}: getting sources."
     build_stage=src_get
     call $build_stage
+    disk-space
 
     echo "${pkg}: unpacking source."
     build_stage=src_unpack
@@ -217,42 +219,52 @@ build() {
     unset EXTRA_DISTFILES
 
     cd "${dirname}" || (echo "Cannot cd into build/${dirname}!"; kill $$)
+    disk-space
 
     echo "${pkg}: preparing source."
     build_stage=src_prepare
     call $build_stage
+    disk-space
 
     echo "${pkg}: configuring source."
     build_stage=src_configure
     call $build_stage
+    disk-space
 
     echo "${pkg}: compiling source."
     build_stage=src_compile
     call $build_stage
+    disk-space
 
     echo "${pkg}: install to fakeroot."
     mkdir -p "${DESTDIR}"
     build_stage=src_install
     call $build_stage
+    disk-space
 
     echo "${pkg}: postprocess binaries."
     build_stage=src_postprocess
     call $build_stage
+    disk-space
 
     echo "${pkg}: creating package."
     cd "${DESTDIR}"
     src_pkg
 
     src_checksum "${pkg}" "${revision}"
+    disk-space
 
     echo "${pkg}: cleaning up."
     rm -rf "${SRCDIR}/${pkg}/build"
     rm -rf "${DESTDIR}"
+    disk-space
 
     echo "${pkg}: installing package."
     src_apply "${pkg}" "${revision}"
+    disk-space
 
     echo "${pkg}: build successful"
+    disk-space
 
     cd "${SRCDIR}"
 

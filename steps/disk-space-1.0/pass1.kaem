@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# SPDX-FileCopyrightText: 2021 Andrius Štikonas <andrius@stikonas.eu>
+# SPDX-FileCopyrightText: 2021 Samuel Tyler <samuel@samuelt.me>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set -ex
+
+# Build / Install
+cd src
+tcc -static -I/steps/fiwix-1.5.0-lb1/build/fiwix-1.5.0-lb1/include -o ${BINDIR}/disk-space disk-space.c
+cd ..
+
+# Test
+/usr/bin/disk-space
