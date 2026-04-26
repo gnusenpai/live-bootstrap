@@ -27,7 +27,6 @@ set default=0
 menuentry 'Linux live-bootstrap' {
     insmod part_msdos
     set root='$(grub-probe -d /dev/${DISK} -t bios_hints | sed -e 's/ //g')'
-    set gfxpayload=auto
     linux /boot/vmlinuz root=/dev/${DISK} rootwait rw $(cat /proc/cmdline)
 }
 EOF
